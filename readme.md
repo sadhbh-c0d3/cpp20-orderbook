@@ -18,6 +18,8 @@ Benthic has been optimised for high throughput, and depending on whether margin 
 
 C++20 Order Book has not been performance tested, because it was never a goal to make it high-performance solution. The goal is to demonstrate C++20 features such as concepts, co-routines, and other cool things that C++20 inherited a package from all C++ upgrades since C++98.
 
+We're following specifically DRY principle in the design: Note how we use templates and concepts so that both sides of the order-book have single implementation, meaning that sell-side does not repeat code of the buy-side. We also applied same methodology in Benthic using Rust traits.
+
 ## Watch
 
 Long journey from C++98 to C++20 Concepts & Coroutines on example of the Order Book implemenatation
