@@ -2,6 +2,22 @@
 
 ### ***Order Book implementation in C++20 (Concepts & Co-Routines)***
 
+The primary goal of the *C++20 Order Book* is to demonstrate C++20 features. This implementation uses deque-of-deques implementation, which is optimised for O(1) executions, joining existing price-level with O(log(n)) complexity. However note that insertions of the new price-levels are O(k + log(n)), and since they are stored by value, this also means O(k) move operations. 🐁
+
+See also our [Benthic](https://github.com/sadhbh-c0d3/benthic) project, which is full crypto-exchange implementation with built-in spot-margin capability in Rust. The order-book in that project utilises intrinsic RB-tree of vector-based deques, which results in O(log(n)) complexity of new price-level insertions, O(log(n)) for joining existing price-level, and then all executions get O(log(n)) for first match, and O(1) for following matches. 🦀
+
+- Deque-of-deques is high-performance solution optimised for fast executions, assuming that most new orders join existing price-levels.
+- RB-tree-of-vector-deques is high-performance all-round exchange solution, which runs without making any such assumptions.
+
+Which approach is better depends on application:
+
+- Exchange needs to handle many order insertions, and latency of execution is less important, as at the end whoever got first, gets executed first regardless of how long it takes for exchange to execute.
+- Trading algorithm must be ultra-low latency as it competes with other trading algorithms.
+
+Benthic has been optimised for high throughput, and depending on whether margin is enabled and the total number of orders in the book, which can range up to millions of orders per book, it can handle anything between 500k..50M new orders per second! and half of that executions 250k..25M per second! See the [performance](https://github.com/sadhbh-c0d3/benthic#performance) testing results on Ryzen 7900X3D with 32GB RAM.
+
+C++20 Order Book has not been performance tested, because it was never a goal to make it high-performance solution. The goal is to demonstrate C++20 features such as concepts, co-routines, and other cool things that C++20 inherited a package from all C++ upgrades since C++98.
+
 ## Watch
 
 Long journey from C++98 to C++20 Concepts & Coroutines on example of the Order Book implemenatation
